@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+group = 'com.company.app'
+version = '1.0.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            groupId = 'com.company.app'
+            artifactId = 'rodriech-java-gradle-app'
+            version = '1.0.0-SNAPSHOT'
+        }
+    }
+
+    repositories {
+        maven {
+            name = "nexusSnapshots"
+            url = uri("http://142.93.152.80:8081/repository/maven-snapshots/")
+            allowInsecureProtocol = true
+            credentials {
+                username = project.findProperty("project.repouser")
+                password = project.findProperty("project.repopassword")
+            }
+        }
+    }
+}
